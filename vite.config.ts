@@ -14,6 +14,7 @@ function listProjectScreenshots() {
 }
 
 export default defineConfig({
+  base: '/',
   plugins: [react(), tailwindcss()],
   define: {
     __PROJECT_SCREENSHOTS__: JSON.stringify(listProjectScreenshots()),
