@@ -1,5 +1,5 @@
 export const skillGroups = [
-  { title: 'Backend', skills: ['Laravel', 'PHP', 'REST APIs'] },
+  { title: 'Backend', skills: ['Laravel', 'PHP', 'REST APIs', 'GraphQL'] },
   { title: 'Frontend', skills: ['React', 'JavaScript', 'HTML5', 'CSS'] },
   {
     title: 'Ecommerce',

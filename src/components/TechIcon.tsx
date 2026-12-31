@@ -25,6 +25,13 @@ function iconPath(name: string) {
       )
     case 'REST APIs':
       return <path d="M8 7H5v10h3M16 7h3v10h-3M10 12h4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+    case 'GraphQL':
+      return (
+        <>
+          <path d="M12 4.2 18.4 7.8v8.4L12 19.8 5.6 16.2V7.8L12 4.2Z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
+          <path d="M12 8.4v7.2M9 10.2l6 3.6M15 10.2l-6 3.6" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+        </>
+      )
     case 'React':
       return (
         <>
