@@ -838,6 +838,10 @@ body::before {
   object-fit: contain;
 }
 
+.recognition-award .recognition-figure {
+  max-width: 18.5rem;
+}
+
 .recognition-team img {
   aspect-ratio: 16 / 9;
   object-position: center 32%;
@@ -847,9 +851,13 @@ body::before {
   content: "";
   position: absolute;
   inset: auto 0 2.4rem;
-  height: 28%;
+  height: 18%;
   pointer-events: none;
   background: linear-gradient(to bottom, transparent, var(--bg));
+}
+
+.recognition-award .recognition-figure::after {
+  height: 12%;
 }
 
 .recognition-figure figcaption {
@@ -1065,7 +1073,7 @@ body::before {
   }
 
   .recognition-strip {
-    grid-template-columns: minmax(220px, 0.72fr) minmax(0, 1.28fr);
+    grid-template-columns: minmax(200px, 0.52fr) minmax(0, 1.48fr);
     gap: 1.8rem 2.2rem;
     align-items: end;
   }
@@ -1180,20 +1188,35 @@ body::before {
 }
 
 @media (max-width: 899px) {
+  .hero-portrait {
+    padding-bottom: 0;
+  }
+
   .portrait-caption {
-    top: 0.15rem;
-    bottom: auto;
+    position: relative;
+    z-index: 3;
+    margin-top: 0.85rem;
+    justify-items: start;
+    text-align: left;
+  }
+
+  .portrait-mark-br {
+    bottom: 0.7rem;
   }
 
   .hero-copyblock {
-    margin-top: -2.2rem;
+    margin-top: 1.15rem;
   }
 }
 
 @media (max-width: 767px) {
   .hero-portrait {
-    width: min(20.5rem, 86vw);
-    margin-right: -0.4rem;
+    width: min(17.5rem, 78vw);
+    margin-right: 0;
+  }
+
+  .hero-copyblock {
+    margin-top: 0.9rem;
   }
 
   .brand-name {

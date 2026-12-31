@@ -13,18 +13,18 @@ export function Recognition() {
               <picture>
                 <source
                   type="image/avif"
-                  srcSet="/portraits/award-520.avif 520w, /portraits/award-860.avif 860w"
+                  srcSet="/portraits/award-520.avif 520w, /portraits/award-700.avif 700w"
                   sizes="(min-width: 900px) 280px, 72vw"
                 />
                 <source
                   type="image/webp"
-                  srcSet="/portraits/award-520.webp 520w, /portraits/award-860.webp 860w"
+                  srcSet="/portraits/award-520.webp 520w, /portraits/award-700.webp 700w"
                   sizes="(min-width: 900px) 280px, 72vw"
                 />
                 <img
-                  src="/portraits/award-860.webp"
-                  width={860}
-                  height={1346}
+                  src="/portraits/award-700.webp"
+                  width={700}
+                  height={1480}
                   alt="Massab Ahmad Khan at the SwishTag Annual Dinner, Lahore, January 2026"
                   loading="lazy"
                   decoding="async"
