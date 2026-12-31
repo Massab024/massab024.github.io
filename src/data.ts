@@ -8,7 +8,7 @@ export const site = {
   email: 'massabahmad0@gmail.com',
   linkedin: 'https://www.linkedin.com/in/massab-ahmad-khan/',
   about:
-    'I have 7+ years at SwishTag, a Shopify Plus agency. I started on the frontend and moved into backend work, and now I build custom Shopify apps, integrations and storefronts for promotional products and print businesses.',
+    "I'm a full-stack developer at SwishTag, a Shopify Plus agency. I started out building WordPress and WooCommerce sites, moved into React frontend work, and now build Laravel backends, custom Shopify apps and integrations for promotional products and print businesses.",
 } as const
 
 export const navItems = [
@@ -22,14 +22,22 @@ export const navItems = [
 
 export const experience = [
   {
-    role: 'Back End Developer',
+    role: 'Backend Developer',
     company: 'SwishTag (Shopify Plus Agency)',
-    dates: 'Jan 2024 – Present',
+    dates: '2024 – Present',
+    skills: ['Laravel', 'PHP', 'Shopify apps'],
   },
   {
     role: 'Frontend Developer',
     company: 'SwishTag (Shopify Plus Agency)',
-    dates: 'Sep 2019 – Oct 2024',
+    dates: '2021 – 2024',
+    skills: ['React.js', 'JavaScript'],
+  },
+  {
+    role: 'WordPress Developer',
+    company: 'SwishTag (Shopify Plus Agency)',
+    dates: '2019 – 2021',
+    skills: ['WordPress', 'WooCommerce', 'PHP', 'jQuery'],
   },
 ] as const
 

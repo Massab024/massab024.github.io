@@ -19,6 +19,13 @@ export function Experience() {
                     {item.role}
                   </h3>
                   <p className="m-0 text-[var(--muted)]">{item.company}</p>
+                  <ul className="mt-4 mb-0 flex list-none flex-wrap gap-2 p-0">
+                    {item.skills.map((skill) => (
+                      <li key={skill} className="tag">
+                        {skill}
+                      </li>
+                    ))}
+                  </ul>
                 </article>
               </li>
             ))}
