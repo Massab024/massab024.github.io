@@ -3,29 +3,30 @@ import { Reveal } from './Reveal'
 
 export function Contact() {
   return (
-    <section id="contact" className="section bg-[var(--bg-soft)]">
-      <div className="mx-auto max-w-6xl px-5">
+    <section id="contact" className="section">
+      <div className="wrap contact-layout">
         <Reveal>
-          <p className="section-kicker">08</p>
-          <h2 className="section-title">Contact</h2>
-          <div className="mt-8 grid gap-4 md:grid-cols-3">
-            <a className="card block p-5 text-[var(--ink)] no-underline" href={`mailto:${site.email}`}>
-              <p className="m-0 text-sm font-semibold text-[var(--accent)]">Email</p>
-              <p className="mt-2 mb-0 break-all font-semibold">{site.email}</p>
+          <p className="section-kicker">08 / Contact</p>
+          <h2 className="contact-title">Have an interesting project? Let's make it happen.</h2>
+          <a className="contact-mail" href={`mailto:${site.email}`}>
+            {site.email}
+          </a>
+          <div className="hero-actions">
+            <a className="btn btn-primary" href={`mailto:${site.email}`}>
+              Contact me
             </a>
-            <a
-              className="card block p-5 text-[var(--ink)] no-underline"
-              href={site.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <p className="m-0 text-sm font-semibold text-[var(--accent)]">LinkedIn</p>
-              <p className="mt-2 mb-0 font-semibold">massab-ahmad-khan</p>
+          </div>
+        </Reveal>
+        <Reveal>
+          <div className="contact-meta">
+            <a href={site.linkedin} target="_blank" rel="noopener noreferrer">
+              <span className="mono">LinkedIn</span>
+              massab-ahmad-khan
             </a>
-            <div className="card p-5">
-              <p className="m-0 text-sm font-semibold text-[var(--accent)]">Location</p>
-              <p className="mt-2 mb-0 font-semibold">{site.location}</p>
-            </div>
+            <p>
+              <span className="mono">Location</span>
+              {site.location}
+            </p>
           </div>
         </Reveal>
       </div>

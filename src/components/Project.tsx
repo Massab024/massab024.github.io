@@ -3,6 +3,7 @@ import { Reveal } from './Reveal'
 import { TechIcon } from './TechIcon'
 
 const availableScreenshots = new Set(__PROJECT_SCREENSHOTS__)
+const layouts = ['case-a', 'case-b', 'case-c'] as const
 
 function resolveScreenshot(filename: string) {
   const stem = filename.replace(/\.[^.]+$/, '')
@@ -13,14 +14,14 @@ function resolveScreenshot(filename: string) {
 
 export function Project() {
   return (
-    <section id="work" className="section bg-[var(--bg-soft)]">
-      <div className="mx-auto max-w-6xl px-5">
+    <section id="work" className="section">
+      <div className="wrap">
         <Reveal>
-          <p className="section-kicker">04</p>
+          <p className="section-kicker">04 / Work</p>
           <h2 className="section-title">Featured projects</h2>
         </Reveal>
-        <div className="projects-grid">
-          {projects.map((project) => {
+        <div className="case-list">
+          {projects.map((project, index) => {
             const screenshotFile = resolveScreenshot(project.screenshot)
             const screenshotSrc = screenshotFile ? `/projects/${screenshotFile}` : ''
             const screenshotType = screenshotFile?.endsWith('.avif')
@@ -28,11 +29,12 @@ export function Project() {
               : screenshotFile?.endsWith('.webp')
                 ? 'image/webp'
                 : undefined
+            const number = String(index + 1).padStart(2, '0')
 
             return (
-              <Reveal key={project.id} className="h-full">
-                <article className="card project-card h-full overflow-hidden">
-                  <div className="project-media">
+              <Reveal key={project.id}>
+                <article className={`case-study ${layouts[index]}`}>
+                  <div className="case-media">
                     {screenshotFile ? (
                       <picture>
                         {screenshotType ? <source srcSet={screenshotSrc} type={screenshotType} /> : null}
@@ -47,13 +49,17 @@ export function Project() {
                       </picture>
                     ) : (
                       <div className="project-placeholder">
+                        <p className="mono">
+                          {number} / 03
+                        </p>
                         <p className="project-placeholder-name">{project.name}</p>
-                        <p className="project-placeholder-label">Screenshot coming soon</p>
+                        <p className="project-placeholder-label mono">Screenshot coming soon</p>
                       </div>
                     )}
                   </div>
-                  <div className="project-body">
-                    <h3 className="project-title">{project.name}</h3>
+                  <div className="case-copy">
+                    <p className="mono case-index">{number}</p>
+                    <h3 className="case-title">{project.name}</h3>
                     <p className="project-description">{project.description}</p>
                     <ul className="project-tech">
                       {project.tech.map((tech) => (

@@ -7,13 +7,16 @@ function readTheme(): Theme {
 }
 
 function applyTheme(theme: Theme) {
-  document.documentElement.classList.toggle('dark', theme === 'dark')
-  document.documentElement.style.colorScheme = theme
+  const root = document.documentElement
+  root.classList.add('theme-shift')
+  root.classList.toggle('dark', theme === 'dark')
+  root.style.colorScheme = theme
   localStorage.setItem('theme', theme)
   const themeColor = document.querySelector('meta[name="theme-color"]')
   if (themeColor) {
-    themeColor.setAttribute('content', theme === 'dark' ? '#0b0b0b' : '#f6f5f2')
+    themeColor.setAttribute('content', theme === 'dark' ? '#0c0d0b' : '#f3efe6')
   }
+  window.setTimeout(() => root.classList.remove('theme-shift'), 320)
 }
 
 export function useTheme() {

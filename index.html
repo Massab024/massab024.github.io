@@ -9,12 +9,12 @@
       content="Massab Ahmad Khan is an experienced Full-Stack Developer with 5+ years of experience, building professional Laravel applications, React frontends, Shopify applications, ecommerce platforms and modern web solutions. Based in Lahore, Pakistan."
     />
     <meta name="author" content="Massab Ahmad Khan" />
-    <meta name="theme-color" content="#f6f5f2" />
-    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#0c0d0b" />
+    <meta name="color-scheme" content="dark light" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/photo.jpg" />
     <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/photo.webp" as="image" type="image/webp" />
 
     <meta property="og:type" content="website" />
@@ -42,13 +42,11 @@
       (function () {
         try {
           var stored = localStorage.getItem('theme')
-          var dark =
-            stored === 'dark' ||
-            (stored !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches)
+          var dark = stored ? stored === 'dark' : true
           document.documentElement.classList.toggle('dark', dark)
           document.documentElement.style.colorScheme = dark ? 'dark' : 'light'
           var themeColor = document.querySelector('meta[name="theme-color"]')
-          if (themeColor) themeColor.setAttribute('content', dark ? '#0b0b0b' : '#f6f5f2')
+          if (themeColor) themeColor.setAttribute('content', dark ? '#0c0d0b' : '#f3efe6')
         } catch (e) {}
       })()
     </script>
@@ -97,25 +95,27 @@
   <body>
     <div id="root">
       <header class="site-header">
-        <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3.5">
+        <div class="wrap header-bar">
           <a href="#top" class="brand-link">
             <span class="brand-mark" aria-hidden="true">M</span>
-            <span class="font-semibold tracking-tight">Massab Ahmad Khan</span>
+            <span class="brand-name">Massab Ahmad Khan</span>
           </a>
         </div>
       </header>
       <main id="main">
-        <section id="top" class="mx-auto grid max-w-6xl items-center gap-12 px-5 py-16 md:grid-cols-[1.25fr_0.75fr] md:py-24">
-          <div>
-            <p class="section-kicker">Full-Stack Developer</p>
-            <h1 class="hero-name">Massab<br />Ahmad Khan</h1>
-            <p class="mt-6 max-w-xl text-lg text-[var(--muted)]">
-              Experienced Full-Stack Developer with 5+ years of experience, building professional Laravel applications, React frontends, Shopify applications, ecommerce platforms and modern web solutions.
-            </p>
-            <p class="mt-4 font-medium">Lahore, Pakistan</p>
-            <div class="mt-8 flex flex-wrap gap-3">
-              <a class="btn btn-primary" href="mailto:massabahmad0@gmail.com">Contact me</a>
-              <a class="btn btn-secondary" href="https://www.linkedin.com/in/massab-ahmad-khan/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <section id="top" class="hero">
+          <div class="wrap hero-grid">
+            <div>
+              <p class="hero-role">Full-Stack Developer</p>
+              <h1 class="hero-name">Massab<br />Ahmad Khan</h1>
+              <p class="hero-copy">
+                Experienced Full-Stack Developer with 5+ years of experience, building professional Laravel applications, React frontends, Shopify applications, ecommerce platforms and modern web solutions.
+              </p>
+              <p>Lahore, Pakistan</p>
+              <div class="hero-actions">
+                <a class="btn btn-primary" href="mailto:massabahmad0@gmail.com">Contact me</a>
+                <a class="btn btn-secondary" href="https://www.linkedin.com/in/massab-ahmad-khan/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+              </div>
             </div>
           </div>
         </section>

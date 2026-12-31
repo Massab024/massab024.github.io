@@ -4,33 +4,33 @@ import { Reveal } from './Reveal'
 export function Experience() {
   return (
     <section id="experience" className="section">
-      <div className="mx-auto max-w-6xl px-5">
+      <div className="wrap">
         <Reveal>
-          <p className="section-kicker">03</p>
+          <p className="section-kicker">03 / Experience</p>
           <h2 className="section-title">Experience</h2>
         </Reveal>
-        <Reveal>
-          <ol className="timeline m-0 list-none p-0">
-            {experience.map((item) => (
-              <li key={item.role} className="timeline-item">
-                <article className="card p-5 md:p-6">
-                  <p className="m-0 text-sm font-semibold tracking-wide text-[var(--accent)]">{item.dates}</p>
-                  <h3 className="mt-2 mb-1 font-[family-name:var(--font-display)] text-2xl font-normal">
-                    {item.role}
-                  </h3>
-                  <p className="m-0 text-[var(--muted)]">{item.company}</p>
-                  <ul className="mt-4 mb-0 flex list-none flex-wrap gap-2 p-0">
-                    {item.skills.map((skill) => (
-                      <li key={skill} className="tag">
-                        {skill}
-                      </li>
-                    ))}
-                  </ul>
+        <ol className="timeline">
+          {experience.map((item) => (
+            <li key={item.role}>
+              <Reveal>
+                <article className="timeline-item">
+                  <p className="timeline-date">{item.dates}</p>
+                  <div>
+                    <h3>{item.role}</h3>
+                    <p>{item.company}</p>
+                    <ul className="tag-row">
+                      {item.skills.map((skill) => (
+                        <li key={skill} className="tag">
+                          {skill}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
                 </article>
-              </li>
-            ))}
-          </ol>
-        </Reveal>
+              </Reveal>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   )

@@ -5,19 +5,18 @@ import { TechIcon } from './TechIcon'
 export function Skills() {
   return (
     <section id="skills" className="section">
-      <div className="mx-auto max-w-6xl px-5">
+      <div className="wrap">
         <Reveal>
-          <p className="section-kicker">05</p>
+          <p className="section-kicker">05 / Skills</p>
           <h2 className="section-title">Skills</h2>
         </Reveal>
-        <div className="skills-grid">
-          {skillGroups.map((group) => (
-            <Reveal key={group.title} className="h-full">
-              <article className="card skill-card h-full p-6">
-                <h3 className="mt-0 mb-4 font-[family-name:var(--font-display)] text-2xl font-normal">
-                  {group.title}
-                </h3>
-                <ul className="m-0 flex list-none flex-wrap gap-2 p-0">
+        <div className="skill-list">
+          {skillGroups.map((group, index) => (
+            <Reveal key={group.title}>
+              <article className="skill-row">
+                <span className="mono skill-index">{String(index + 1).padStart(2, '0')}</span>
+                <h3>{group.title}</h3>
+                <ul className="tag-row">
                   {group.skills.map((skill) => (
                     <li key={skill} className="tag skill-badge">
                       <TechIcon name={skill} />

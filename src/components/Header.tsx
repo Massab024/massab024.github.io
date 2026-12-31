@@ -1,5 +1,6 @@
-import { useEffect, useId, useState } from 'react'
+import { useEffect, useId, useMemo, useState } from 'react'
 import { navItems, site } from '../data'
+import { useActiveSection } from '../hooks/useActiveSection'
 import type { Theme } from '../hooks/useTheme'
 
 type HeaderProps = {
@@ -7,9 +8,28 @@ type HeaderProps = {
   onToggleTheme: () => void
 }
 
+const sectionIds = ['top', 'about', 'services', 'experience', 'work', 'skills', 'education', 'contact']
+
 export function Header({ theme, onToggleTheme }: HeaderProps) {
   const [open, setOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
   const menuId = useId()
+  const ids = useMemo(() => sectionIds, [])
+  const active = useActiveSection(ids)
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
+  useEffect(() => {
+    document.body.style.overflow = open ? 'hidden' : ''
+    return () => {
+      document.body.style.overflow = ''
+    }
+  }, [open])
 
   useEffect(() => {
     if (!open) return
@@ -23,24 +43,32 @@ export function Header({ theme, onToggleTheme }: HeaderProps) {
   }, [open])
 
   return (
-    <header className="site-header">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3.5">
+    <header className={`site-header${scrolled ? ' is-scrolled' : ''}`}>
+      <div className="wrap header-bar">
         <a href="#top" className="brand-link">
           <span className="brand-mark" aria-hidden="true">
             M
           </span>
-          <span className="font-semibold tracking-tight">{site.name}</span>
+          <span className="brand-name">{site.name}</span>
         </a>
 
         <nav className="desktop-nav" aria-label="Primary">
-          {navItems.map((item) => (
-            <a key={item.href} className="nav-link" href={item.href}>
-              {item.label}
-            </a>
-          ))}
+          {navItems.map((item) => {
+            const id = item.href.slice(1)
+            return (
+              <a
+                key={item.href}
+                className={`nav-link${active === id ? ' is-active' : ''}`}
+                href={item.href}
+                aria-current={active === id ? 'true' : undefined}
+              >
+                {item.label}
+              </a>
+            )
+          })}
         </nav>
 
-        <div className="flex items-center gap-2">
+        <div className="header-actions">
           <button
             type="button"
             className="icon-btn"
@@ -62,19 +90,26 @@ export function Header({ theme, onToggleTheme }: HeaderProps) {
         </div>
       </div>
 
-      {open ? (
-        <nav id={menuId} className="mobile-nav" aria-label="Mobile">
-          <ul className="m-0 flex list-none flex-col gap-3 p-0">
-            {navItems.map((item) => (
+      <nav id={menuId} className={`mobile-nav${open ? ' is-open' : ''}`} aria-label="Mobile" hidden={!open}>
+        <ul>
+          {navItems.map((item, index) => {
+            const id = item.href.slice(1)
+            return (
               <li key={item.href}>
-                <a className="nav-link text-base" href={item.href} onClick={() => setOpen(false)}>
-                  {item.label}
+                <a
+                  className={active === id ? 'is-active' : undefined}
+                  href={item.href}
+                  aria-current={active === id ? 'true' : undefined}
+                  onClick={() => setOpen(false)}
+                >
+                  <span>{item.label}</span>
+                  <span className="mono">{String(index + 1).padStart(2, '0')}</span>
                 </a>
               </li>
-            ))}
-          </ul>
-        </nav>
-      ) : null}
+            )
+          })}
+        </ul>
+      </nav>
     </header>
   )
 }
