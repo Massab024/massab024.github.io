@@ -43,4 +43,14 @@ Upload the contents of `dist/` to GitHub Pages, Cloudflare Pages, S3, or another
 
 ## Content notes
 
-The site uses only approved public details: name, role, Lahore location, SwishTag experience, one featured project, skills, education, the OpenAI Academy certification, email, and LinkedIn. It does not include a contact-form backend.
+The site uses only approved public details: name, role, Lahore location, SwishTag experience, featured projects, skills, education, the OpenAI Academy certification, email, and LinkedIn. It does not include a contact-form backend.
+
+## Project screenshots
+
+No project screenshots are included yet. Each featured project card shows a neutral placeholder until a file is added at one of these paths:
+
+- `public/projects/print-configurator.webp`
+- `public/projects/carparts.webp`
+- `public/projects/enterprise-ai.webp`
+
+Recommended size: 1600×1000 WebP (16:10). After adding a file, rebuild the site so the card can pick it up. Edit project copy, contribution lines, and optional Live demo or GitHub URLs in `src/data/projects.ts`. Leave a URL empty to hide that button.

@@ -1,5 +1,15 @@
-import { project } from '../data'
+import { projects } from '../data/projects'
 import { Reveal } from './Reveal'
+import { TechIcon } from './TechIcon'
+
+const availableScreenshots = new Set(__PROJECT_SCREENSHOTS__)
+
+function resolveScreenshot(filename: string) {
+  const stem = filename.replace(/\.[^.]+$/, '')
+  return ['avif', 'webp', 'jpg', 'jpeg', 'png']
+    .map((ext) => `${stem}.${ext}`)
+    .find((file) => availableScreenshots.has(file))
+}
 
 export function Project() {
   return (
@@ -7,28 +17,76 @@ export function Project() {
       <div className="mx-auto max-w-6xl px-5">
         <Reveal>
           <p className="section-kicker">04</p>
-          <h2 className="section-title">Featured project</h2>
+          <h2 className="section-title">Featured projects</h2>
         </Reveal>
-        <Reveal>
-          <article className="card overflow-hidden">
-            <div className="border-b border-[var(--line)] px-6 py-5 md:px-8">
-              <p className="m-0 text-sm font-semibold tracking-wide text-[var(--accent)]">Art Beat Studios</p>
-              <h3 className="mt-2 mb-0 font-[family-name:var(--font-display)] text-3xl font-normal">
-                {project.title}
-              </h3>
-            </div>
-            <div className="px-6 py-6 md:px-8 md:py-8">
-              <p className="m-0 max-w-3xl text-lg text-[var(--muted)]">{project.summary}</p>
-              <ul className="mt-6 mb-0 flex list-none flex-wrap gap-2 p-0">
-                {project.tags.map((tag) => (
-                  <li key={tag} className="tag">
-                    {tag}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </article>
-        </Reveal>
+        <div className="projects-grid">
+          {projects.map((project) => {
+            const screenshotFile = resolveScreenshot(project.screenshot)
+            const screenshotSrc = screenshotFile ? `/projects/${screenshotFile}` : ''
+            const screenshotType = screenshotFile?.endsWith('.avif')
+              ? 'image/avif'
+              : screenshotFile?.endsWith('.webp')
+                ? 'image/webp'
+                : undefined
+
+            return (
+              <Reveal key={project.id} className="h-full">
+                <article className="card project-card h-full overflow-hidden">
+                  <div className="project-media">
+                    {screenshotFile ? (
+                      <picture>
+                        {screenshotType ? <source srcSet={screenshotSrc} type={screenshotType} /> : null}
+                        <img
+                          src={screenshotSrc}
+                          alt={`${project.name} screenshot`}
+                          width={1600}
+                          height={1000}
+                          loading="lazy"
+                          decoding="async"
+                        />
+                      </picture>
+                    ) : (
+                      <div className="project-placeholder">
+                        <p className="project-placeholder-name">{project.name}</p>
+                        <p className="project-placeholder-label">Screenshot coming soon</p>
+                      </div>
+                    )}
+                  </div>
+                  <div className="project-body">
+                    <h3 className="project-title">{project.name}</h3>
+                    <p className="project-description">{project.description}</p>
+                    <ul className="project-tech">
+                      {project.tech.map((tech) => (
+                        <li key={tech} className="tag skill-badge">
+                          <TechIcon name={tech} />
+                          {tech}
+                        </li>
+                      ))}
+                    </ul>
+                    <p className="project-contribution">
+                      <span>My contribution</span>
+                      {project.contribution}
+                    </p>
+                    {project.liveDemo || project.github ? (
+                      <div className="project-links">
+                        {project.liveDemo ? (
+                          <a className="btn btn-primary" href={project.liveDemo} target="_blank" rel="noopener noreferrer">
+                            Live demo
+                          </a>
+                        ) : null}
+                        {project.github ? (
+                          <a className="btn btn-secondary" href={project.github} target="_blank" rel="noopener noreferrer">
+                            GitHub
+                          </a>
+                        ) : null}
+                      </div>
+                    ) : null}
+                  </div>
+                </article>
+              </Reveal>
+            )
+          })}
+        </div>
       </div>
     </section>
   )

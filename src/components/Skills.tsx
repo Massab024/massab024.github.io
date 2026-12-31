@@ -1,5 +1,6 @@
-import { skillGroups } from '../data'
+import { skillGroups } from '../data/skills'
 import { Reveal } from './Reveal'
+import { TechIcon } from './TechIcon'
 
 export function Skills() {
   return (
@@ -9,16 +10,17 @@ export function Skills() {
           <p className="section-kicker">05</p>
           <h2 className="section-title">Skills</h2>
         </Reveal>
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className="skills-grid">
           {skillGroups.map((group) => (
-            <Reveal key={group.title}>
-              <article className="card h-full p-6">
+            <Reveal key={group.title} className="h-full">
+              <article className="card skill-card h-full p-6">
                 <h3 className="mt-0 mb-4 font-[family-name:var(--font-display)] text-2xl font-normal">
                   {group.title}
                 </h3>
                 <ul className="m-0 flex list-none flex-wrap gap-2 p-0">
                   {group.skills.map((skill) => (
-                    <li key={skill} className="tag">
+                    <li key={skill} className="tag skill-badge">
+                      <TechIcon name={skill} />
                       {skill}
                     </li>
                   ))}

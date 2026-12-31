@@ -70,23 +70,6 @@ export const experience = [
   },
 ] as const
 
-export const project = {
-  title: 'Print Configurator for Art Beat Studios',
-  summary:
-    'A product configurator with a Laravel backend and a React storefront, plus Shopify cart customization built on a Rust Shopify Function.',
-  tags: ['Laravel', 'React', 'Shopify', 'Rust', 'Shopify Functions'],
-} as const
-
-export const skillGroups = [
-  { title: 'Backend', skills: ['Laravel', 'PHP'] },
-  { title: 'Frontend', skills: ['React.js', 'JavaScript', 'HTML5', 'CSS', 'jQuery'] },
-  {
-    title: 'Ecommerce / CMS',
-    skills: ['Shopify apps & Functions', 'WordPress', 'WooCommerce'],
-  },
-  { title: 'AI', skills: ['AI agents', 'Agentic workflows'] },
-] as const
-
 export const education = [
   {
     credential: 'BS Computer Science',
