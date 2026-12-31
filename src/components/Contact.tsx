@@ -3,10 +3,10 @@ import { Reveal } from './Reveal'
 
 export function Contact() {
   return (
-    <section id="contact" className="section bg-[color-mix(in_srgb,var(--bg-soft)_70%,transparent)]">
+    <section id="contact" className="section bg-[var(--bg-soft)]">
       <div className="mx-auto max-w-6xl px-5">
         <Reveal>
-          <p className="section-kicker">07</p>
+          <p className="section-kicker">08</p>
           <h2 className="section-title">Contact</h2>
           <div className="mt-8 grid gap-4 md:grid-cols-3">
             <a className="card block p-5 text-[var(--ink)] no-underline" href={`mailto:${site.email}`}>

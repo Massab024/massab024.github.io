@@ -25,7 +25,7 @@ export function Header({ theme, onToggleTheme }: HeaderProps) {
   return (
     <header className="site-header">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3.5">
-        <a href="#top" className="brand-link" aria-label={`${site.name}, back to top`}>
+        <a href="#top" className="brand-link">
           <span className="brand-mark" aria-hidden="true">
             M
           </span>

@@ -1,23 +1,52 @@
 export const site = {
   name: 'Massab Ahmad Khan',
   shortName: 'MAK',
-  role: 'Full-Stack Developer (Laravel & React)',
+  role: 'Full-Stack Developer',
   headline:
-    'Full-Stack Developer (Laravel & React) at SwishTag, building custom Shopify apps and ecommerce systems.',
+    'Experienced Full-Stack Developer with 5+ years of experience, building professional Laravel applications, React frontends, Shopify applications, ecommerce platforms and modern web solutions.',
   location: 'Lahore, Pakistan',
   email: 'massabahmad0@gmail.com',
   linkedin: 'https://www.linkedin.com/in/massab-ahmad-khan/',
   about:
-    "I'm a full-stack developer at SwishTag, a Shopify Plus agency. I started out building WordPress and WooCommerce sites, moved into React frontend work, and now build Laravel backends, custom Shopify apps and integrations for promotional products and print businesses.",
+    "I'm an experienced Full-Stack Developer at SwishTag, a Shopify Plus agency. I build professional Laravel applications, React frontends, Shopify applications, ecommerce platforms and modern web solutions. I started with WordPress and WooCommerce, moved into React frontend work, and now focus on Laravel backends, custom Shopify apps and integrations for promotional products and print businesses.",
 } as const
 
 export const navItems = [
   { href: '#about', label: 'About' },
+  { href: '#services', label: 'Services' },
   { href: '#experience', label: 'Experience' },
   { href: '#work', label: 'Work' },
   { href: '#skills', label: 'Skills' },
   { href: '#education', label: 'Education' },
   { href: '#contact', label: 'Contact' },
+] as const
+
+export const services = [
+  {
+    title: 'Laravel Applications',
+    description: 'Professional backends, APIs and admin systems built with Laravel and PHP.',
+    icon: 'laravel',
+  },
+  {
+    title: 'React Frontends',
+    description: 'Responsive interfaces and storefronts built with React and JavaScript.',
+    icon: 'react',
+  },
+  {
+    title: 'Shopify Apps',
+    description: 'Custom Shopify applications, integrations and Functions for merchant workflows.',
+    icon: 'shopify',
+  },
+  {
+    title: 'Ecommerce Platforms',
+    description: 'Commerce systems and storefronts for promotional products and print businesses.',
+    icon: 'commerce',
+  },
+  {
+    title: 'Modern Web Solutions',
+    description: 'Maintainable web applications that connect frontend, backend and ecommerce tools.',
+    icon: 'web',
+  },
 ] as const
 
 export const experience = [

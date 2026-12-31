@@ -6,7 +6,7 @@ export function Education() {
     <section id="education" className="section">
       <div className="mx-auto grid max-w-6xl gap-10 px-5 lg:grid-cols-2">
         <Reveal>
-          <p className="section-kicker">05</p>
+          <p className="section-kicker">06</p>
           <h2 className="section-title">Education</h2>
           <div className="grid gap-4">
             {education.map((item) => (
@@ -20,11 +20,11 @@ export function Education() {
         </Reveal>
 
         <Reveal>
-          <p className="section-kicker">06</p>
+          <p className="section-kicker">07</p>
           <h2 className="section-title">Certification</h2>
           <article className="card p-6">
             <p className="m-0 text-sm font-semibold text-[var(--accent)]">Issued {certification.issued}</p>
-            <h3 className="mt-2 mb-1 font-[family-name:var(--font-display)] text-2xl font-semibold">
+            <h3 className="mt-2 mb-1 font-[family-name:var(--font-display)] text-2xl font-normal">
               {certification.name}
             </h3>
             <p className="m-0 text-[var(--muted)]">{certification.issuer}</p>

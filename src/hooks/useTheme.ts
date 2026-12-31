@@ -12,7 +12,7 @@ function applyTheme(theme: Theme) {
   localStorage.setItem('theme', theme)
   const themeColor = document.querySelector('meta[name="theme-color"]')
   if (themeColor) {
-    themeColor.setAttribute('content', theme === 'dark' ? '#0c100e' : '#f4f1ea')
+    themeColor.setAttribute('content', theme === 'dark' ? '#0b0b0b' : '#f6f5f2')
   }
 }
 

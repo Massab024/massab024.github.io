@@ -6,6 +6,7 @@ import { Footer } from './components/Footer'
 import { Header } from './components/Header'
 import { Hero } from './components/Hero'
 import { Project } from './components/Project'
+import { Services } from './components/Services'
 import { Skills } from './components/Skills'
 import { useTheme } from './hooks/useTheme'
 
@@ -21,6 +22,7 @@ export default function App() {
       <main id="main">
         <Hero />
         <About />
+        <Services />
         <Experience />
         <Project />
         <Skills />

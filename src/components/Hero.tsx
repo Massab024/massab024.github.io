@@ -2,7 +2,7 @@ import { site } from '../data'
 
 export function Hero() {
   return (
-    <section id="top" className="mx-auto grid max-w-6xl items-center gap-12 px-5 py-16 md:grid-cols-[1.2fr_0.8fr] md:py-24">
+    <section id="top" className="mx-auto grid max-w-6xl items-center gap-12 px-5 py-16 md:grid-cols-[1.25fr_0.75fr] md:py-24">
       <div className="hero-enter">
         <p className="section-kicker">{site.role}</p>
         <h1 className="hero-name">
@@ -28,7 +28,10 @@ export function Hero() {
       <div className="hero-enter-delay flex justify-start md:justify-end">
         <div className="hero-portrait">
           <figure className="photo-frame m-0">
-            <img src="/photo.jpg" width={200} height={200} alt="Portrait of Massab Ahmad Khan" />
+            <picture>
+              <source srcSet="/photo.webp" type="image/webp" />
+              <img src="/photo.jpg" width={200} height={200} alt="Portrait of Massab Ahmad Khan" />
+            </picture>
           </figure>
           <p className="portrait-caption">
             SwishTag

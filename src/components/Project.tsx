@@ -3,17 +3,17 @@ import { Reveal } from './Reveal'
 
 export function Project() {
   return (
-    <section id="work" className="section">
+    <section id="work" className="section bg-[var(--bg-soft)]">
       <div className="mx-auto max-w-6xl px-5">
         <Reveal>
-          <p className="section-kicker">03</p>
+          <p className="section-kicker">04</p>
           <h2 className="section-title">Featured project</h2>
         </Reveal>
         <Reveal>
           <article className="card overflow-hidden">
-            <div className="border-b border-[var(--line)] bg-[var(--accent-soft)] px-6 py-5 md:px-8">
+            <div className="border-b border-[var(--line)] px-6 py-5 md:px-8">
               <p className="m-0 text-sm font-semibold tracking-wide text-[var(--accent)]">Art Beat Studios</p>
-              <h3 className="mt-2 mb-0 font-[family-name:var(--font-display)] text-3xl font-semibold">
+              <h3 className="mt-2 mb-0 font-[family-name:var(--font-display)] text-3xl font-normal">
                 {project.title}
               </h3>
             </div>
