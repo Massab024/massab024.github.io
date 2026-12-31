@@ -6,7 +6,7 @@ export function Education() {
     <section id="education" className="section">
       <div className="wrap edu-layout">
         <Reveal>
-          <p className="section-kicker">06 / Education</p>
+          <p className="section-kicker">07 / Education</p>
           <h2 className="section-title">Education</h2>
           <div className="edu-list">
             {education.map((item) => (
@@ -20,7 +20,7 @@ export function Education() {
         </Reveal>
 
         <Reveal>
-          <p className="section-kicker">07 / Certification</p>
+          <p className="section-kicker">08 / Certification</p>
           <h2 className="section-title">Certification</h2>
           <article className="credential">
             <p className="mono">Issued {certification.issued}</p>

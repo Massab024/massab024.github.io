@@ -6,7 +6,7 @@ export function Contact() {
     <section id="contact" className="section">
       <div className="wrap contact-layout">
         <Reveal>
-          <p className="section-kicker">08 / Contact</p>
+          <p className="section-kicker">09 / Contact</p>
           <h2 className="contact-title">Have an interesting project? Let's make it happen.</h2>
           <a className="contact-mail" href={`mailto:${site.email}`}>
             {site.email}

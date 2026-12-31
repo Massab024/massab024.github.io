@@ -45,6 +45,10 @@ Upload the contents of `dist/` to GitHub Pages, Cloudflare Pages, S3, or another
 
 The site uses only approved public details: name, role, Lahore location, SwishTag experience, featured projects, skills, education, the OpenAI Academy certification, email, and LinkedIn. It does not include a contact-form backend.
 
+## Portraits
+
+Hero and recognition photos are cropped from the SwishTag Annual Dinner, Lahore, January 2026, then graded with standard image operations. Responsive AVIF and WebP files live in `public/portraits/`. The earlier LinkedIn photo remains at `public/photo.jpg` and `public/photo.webp` for the apple touch icon and structured data.
+
 ## Project screenshots
 
 No real project screenshots are included yet. Until one is added, each project frame shows a labeled sample image:

@@ -7,7 +7,7 @@ export function Skills() {
     <section id="skills" className="section">
       <div className="wrap">
         <Reveal>
-          <p className="section-kicker">05 / Skills</p>
+          <p className="section-kicker">06 / Skills</p>
           <h2 className="section-title">Skills</h2>
         </Reveal>
         <div className="skill-list">

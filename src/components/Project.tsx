@@ -17,7 +17,7 @@ export function Project() {
     <section id="work" className="section">
       <div className="wrap">
         <Reveal>
-          <p className="section-kicker">04 / Work</p>
+          <p className="section-kicker">05 / Work</p>
           <h2 className="section-title">Featured projects</h2>
         </Reveal>
         <div className="case-list">

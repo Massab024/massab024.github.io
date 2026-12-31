@@ -15,7 +15,14 @@
     <link rel="apple-touch-icon" href="/photo.jpg" />
     <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/photo.webp" as="image" type="image/webp" />
+    <link
+      rel="preload"
+      as="image"
+      type="image/avif"
+      href="/portraits/hero-720.avif"
+      imagesrcset="/portraits/hero-480.avif 480w, /portraits/hero-720.avif 720w, /portraits/hero-900.avif 900w"
+      imagesizes="(min-width: 1024px) 460px, 88vw"
+    />
 
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Massab Ahmad Khan — Full-Stack Developer" />
