@@ -48,13 +48,17 @@ export function Project() {
                         />
                       </picture>
                     ) : (
-                      <div className="project-placeholder">
-                        <p className="mono">
-                          {number} / 03
-                        </p>
-                        <p className="project-placeholder-name">{project.name}</p>
-                        <p className="project-placeholder-label mono">Screenshot coming soon</p>
-                      </div>
+                      <figure className="project-sample">
+                        <img
+                          src={`/projects/samples/${project.id}.webp`}
+                          alt=""
+                          width={1600}
+                          height={1000}
+                          loading="lazy"
+                          decoding="async"
+                        />
+                        <figcaption className="mono">Sample image</figcaption>
+                      </figure>
                     )}
                   </div>
                   <div className="case-copy">

@@ -12,6 +12,16 @@ export type Project = {
 // Edit contribution, liveDemo and github here.
 // Leave liveDemo or github empty to hide that button.
 // Drop a screenshot into public/projects/ using the filename in `screenshot`.
+// A real screenshot replaces the sample image automatically.
+//
+// Sample image credits (shown only until a real screenshot is added):
+// Print Configurator: Lisett Kruusimäe, "Empty Frames in Art Workshop"
+// https://www.pexels.com/photo/empty-frames-in-art-workshop-10322820/
+// CarParts: Sergei Starostin, "Close-Up of Camshaft in Engine Assembly"
+// https://www.pexels.com/photo/close-up-of-camshaft-in-engine-assembly-29226626/
+// Enterprise AI Platform: Brett Sayles, "Cables Connected on Server"
+// https://www.pexels.com/photo/cables-connected-on-server-2881229/
+// All three photos are used under the Pexels license.
 export const projects: Project[] = [
   {
     id: 'print-configurator',
